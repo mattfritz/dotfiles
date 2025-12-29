@@ -1,0 +1,27 @@
+# Chezmoi ignore file
+# Files listed here will NOT be synced to the home directory
+
+# Repository files (symlinks at repo root pointing to actual docs)
+README.md
+CLAUDE.md
+BACKLOG.md
+
+# Homebrew (macOS-only, managed separately)
+Brewfile
+Brewfile.lock.json
+
+# License and repo metadata
+LICENSE
+LICENSE.md
+
+# Editor/IDE configs
+.vscode/
+.idea/
+*.code-workspace
+
+# OS-specific exclusions
+{{- if ne .chezmoi.os "darwin" }}
+# Exclude macOS-only files on non-macOS systems
+dot_hammerspoon
+private.maxfiles.plist
+{{- end }}
